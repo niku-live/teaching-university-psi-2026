@@ -86,3 +86,4 @@ This repository contains code examples that will be used during lectures to demo
 - [Lecture 10](Lecture10/README.md) - Optional reading: code quality checked by the build (analyzers, `.editorconfig`, mutation testing), then request/response DTOs, a generic cache and a shared memory scenario with `ConcurrentDictionary` for StudySpot
 - [Lecture 11](Lecture11/README.md) - Optional reading: Deadline 2 readiness: where each requirement lives in StudySpot, then UI/UX in practice: seven independent fixes to the sessions page (loading states, errors per cause, focus, a clear ending, empty states)
 - [Lecture 12](Lecture12/README.md) - Deadline 2 (Lab Assignment #2) presentations
+- [Lecture 13](Lecture13/README.md) - Self-study (no live lecture): ready to deploy - typed options that fail fast, live and ready health checks, CI with GitHub Actions, and a container image for StudySpot
