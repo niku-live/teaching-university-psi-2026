@@ -6,7 +6,7 @@ There was no live practice lecture this week. The material below is published fo
 
 ## Questions
 
-_TBD - where to ask questions about this material (link added before the PR leaves draft)._
+Questions about this material go to the course channel in **Microsoft Teams**, the main communication channel for the course. Mention which part of WALKTHROUGH-13 the question is about.
 
 ## Self-Study: Ready to Deploy - Configuration, Health Checks, CI and a Container
 
