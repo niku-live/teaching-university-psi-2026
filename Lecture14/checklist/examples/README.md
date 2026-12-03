@@ -19,6 +19,7 @@ Longer good/bad examples for each requirement of the [Deadline 3 checklist](../c
 | SOLID | SOLID principles (no separate requirement, but violations cost points) | [solid.md](solid.md) |
 | Bonus 1 | Hosted and reachable through a public domain name | [bonus-1-hosting.md](bonus-1-hosting.md) |
 | Bonus 2 | An observability tool with meaningful dashboards and alerts | [bonus-2-observability.md](bonus-2-observability.md) |
+| Bonus 3-8 | Extras: E2E UI tests, load testing, security hardening, accessibility, localization, PWA | [bonus-extras.md](bonus-extras.md) |
 
 Many good examples come from the real StudySpot code in the [playground repository](https://github.com/niku-live/teaching-university-psi-2026-playground): CI, health checks, typed options and migrations at startup from [Lecture 13](../../../Lecture13/README.md), the analyzers from [Lecture 10](../../../Lecture10/README.md), and the error handling from [Lectures 9](../../../Lecture09/README.md) and [11](../../../Lecture11/README.md). StudySpot doesn't export metrics, so the metrics examples follow [theory lecture 13](https://github.com/smagurauskas/software-engineering/blob/main/13-monitoring.qmd) and are illustrations in StudySpot's domain.
 

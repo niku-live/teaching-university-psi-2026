@@ -298,20 +298,23 @@ app.MapPrometheusScrapingEndpoint();   // /metrics
 
 ## 🎁 Bonus (max 0.5 points) {#bonus}
 
-> ⚠️ Bonus points are only available if **all** the normal requirements are met and working. A hosted app whose tests are at 40% doesn't get bonus points.
+> ⚠️ Bonus points are only available if **all** the normal requirements are met and working. A hosted app whose tests are below the coverage requirement doesn't get bonus points.
 
-Bonus points are awarded by comparing teams, for work that is done well and that **every** member understands. The values are a guide; each case is evaluated individually.
+- All bonus points together are capped at **0.5**.
+- The values are a maximum, not a price: points are awarded by comparing teams, for work that is done well.
+- 👥 **Every** team member must be able to explain any bonus item you claim. A bonus only one member understands doesn't count.
+- The bonus is meant to be hard. A half-done item, or the easy part of one, gets little or nothing.
 
-### 🚀 Bonus 1: the application is hosted and reachable through a public domain name
+### 🚀 Bonus 1: hosted and reachable through a public domain name (up to 0.3)
 
-- The app runs on a real server or cloud service (not a laptop with a tunnel during the lecture) and is reachable through a **domain name** over **HTTPS**.
-- Deployment is repeatable: a script, or better, a CD pipeline that deploys `main`.
+- The app runs on a real server or cloud service (not a laptop with a tunnel during the lecture) and is reachable through a **domain name** over **HTTPS** with a valid certificate: up to **0.1**.
+- Deployment is repeatable: a documented script anyone in the team can run: up to **+0.1**, **or** a **CD pipeline** that deploys `main` automatically and checks it's healthy: up to **+0.2**.
 - Configuration and secrets come from the hosting environment, not from the repository.
 - 👥 **Every** team member can explain how the deployment works: where it runs, how a change gets there, where the configuration and the database live, and what they'd check if the site went down.
 
 📖 [Read more](examples/bonus-1-hosting.md)
 
-### 📊 Bonus 2: an observability tool with meaningful dashboards and alerts
+### 📊 Bonus 2: an observability tool with meaningful dashboards and alerts (up to 0.2)
 
 - The metrics from requirement 8 go to an observability tool (Prometheus + Grafana, Grafana Cloud, Azure Monitor / Application Insights, ...).
 - There is a **dashboard** that answers real questions (Is it up? Is it slow? Are there errors? Is anyone using feature X?).
@@ -319,6 +322,19 @@ Bonus points are awarded by comparing teams, for work that is done well and that
 - 👥 **Every** team member can read the dashboard and explain what each panel and alert means.
 
 📖 [Read more](examples/bonus-2-observability.md)
+
+### ➕ Extra bonus items
+
+| # | Extra | Up to | What it takes |
+|---|-------|-------|---------------|
+| 3 | **End-to-end UI tests** | 0.2 | Playwright (or similar) runs your main user flow in a real browser against the running app, **in CI on every pull request**. |
+| 4 | **Load or performance testing** | 0.2 | A load test (k6, NBomber, ...) with documented results, **and** one bottleneck you found, fixed and measured again. |
+| 5 | **Security hardening** | 0.2 | Login alone doesn't count. **Roles enforced on the API** (with tests that a user without the role gets 403), plus at least **two** of: rate limiting, security headers (CSP, HSTS, ...), automated dependency scanning (Dependabot or similar). |
+| 6 | **Accessibility** | 0.1 | An automated accessibility check (axe) runs in your tests or CI with **no violations**, and you show the main flow live **with the keyboard only**. `aria-` attributes alone don't count. |
+| 7 | **Localization** | 0.1 | The UI can be switched between **Lithuanian and English**, with dates and numbers formatted for each language. |
+| 8 | **Progressive Web App** | 0.1 | The app is **installable**, with a working service worker, and its key screens are usable **offline**. A responsive layout alone doesn't count. |
+
+📖 [Read more](examples/bonus-extras.md)
 
 ## ❌ Common problems that cost points
 

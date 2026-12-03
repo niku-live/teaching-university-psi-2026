@@ -23,7 +23,7 @@ There's no new StudySpot code this week: the whole lecture goes through the requ
   8. [Live metrics or monitoring of health and performance](checklist/examples/08-metrics-and-monitoring.md)
   9. [Pull requests and reviews](checklist/examples/09-pull-requests-and-reviews.md)
   10. [Uniform coding style](checklist/examples/10-coding-style.md)
-  - Bonus: [hosted on a public domain](checklist/examples/bonus-1-hosting.md) and [an observability tool with dashboards and alerts](checklist/examples/bonus-2-observability.md)
+  - Bonus: [hosted on a public domain](checklist/examples/bonus-1-hosting.md), [an observability tool with dashboards and alerts](checklist/examples/bonus-2-observability.md), and [six extras](checklist/examples/bonus-extras.md) (E2E UI tests, load testing, security hardening, accessibility, localization, PWA)
 
 The engineering requirements (CI, migrations at startup, health checks) are already built into StudySpot in the [Lecture 13 self-study](../Lecture13/README.md) - its [WALKTHROUGH-13.md](https://github.com/niku-live/teaching-university-psi-2026-playground/blob/main/WALKTHROUGH-13.md) ends with a "For Your Project" list for Deadline 3. Metrics and monitoring follow [theory lecture 13](https://github.com/smagurauskas/software-engineering/blob/main/13-monitoring.qmd).
 

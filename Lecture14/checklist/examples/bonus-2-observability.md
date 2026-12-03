@@ -6,6 +6,8 @@
 
 ## What it means
 
+Up to **0.2** (all bonus points together are capped at 0.5).
+
 Requirement 8 makes the app **report** metrics. This bonus is about someone **watching** them:
 
 - The metrics go to an observability tool: Prometheus + Grafana (the setup in [theory lecture 13](https://github.com/smagurauskas/software-engineering/blob/main/13-monitoring.qmd)), Grafana Cloud, Azure Monitor / Application Insights, or similar.

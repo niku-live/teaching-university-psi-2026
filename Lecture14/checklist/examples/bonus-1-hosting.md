@@ -10,13 +10,13 @@
 - It's reachable through a **domain name** (a free subdomain from the hosting platform is fine, your own domain is better) over **HTTPS** with a valid certificate.
 - **Every** team member can explain how the deployment works.
 
-Values are a guide; quality and the team's understanding decide.
+Up to **0.3** in total (all bonus points together are capped at 0.5). Values are a maximum; quality and the team's understanding decide.
 
-| Level | What it looks like |
-|-------|--------------------|
-| Basic | Deployed once by hand, reachable through a domain over HTTPS. |
-| Good | Deployment is repeatable: a documented script anyone in the team can run. Configuration and secrets come from the platform, not the repository. |
-| Best | A **CD** pipeline: a merge to `main` builds the image, deploys it, waits until `/health/ready` is green, runs the smoke test. If it fails, the previous version stays. |
+| Step | Up to | What it looks like |
+|------|-------|--------------------|
+| Hosted | 0.1 | Deployed and reachable through a domain over HTTPS. Configuration and secrets come from the platform, not the repository. |
+| Repeatable | +0.1 | A documented script anyone in the team can run. |
+| **or** automatic | +0.2 | A **CD** pipeline: a merge to `main` builds the image, deploys it, waits until `/health/ready` is green, runs the smoke test. If it fails, the previous version stays. |
 
 ## ✅ Good
 
