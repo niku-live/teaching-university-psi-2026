@@ -6,11 +6,11 @@
 
 The same requirement as [Deadline 2](../../../Lecture09/checklist/examples/07-tests-and-coverage.md) - read that page first for what unit and integration tests are and how to measure coverage. What changes for Deadline 3:
 
-- The bar goes from **50% to 80%** line coverage of **your** back-end code, with generated code (migrations, the model snapshot, OpenAPI, compiler-generated code) excluded.
+- The bar goes from **50% to 80%** line coverage of **your** code, counted as **one total for the back-end and the front-end together** (covered lines of both / all lines of both), with generated code (migrations, the model snapshot, OpenAPI, compiler-generated code) excluded. A big untested front-end pulls the total down, just as an untested service does.
 - **Three kinds of tests are required, in a balanced mix:**
+  - **front-end** tests of real screens and interactions: at least **20%** of **all** your tests;
   - back-end **unit** tests: at least **25%** of your back-end tests;
-  - back-end **integration** tests (the real API through `WebApplicationFactory`, against a real relational database): at least **25%** of your back-end tests;
-  - **front-end** tests of real screens and interactions, with at least **50%** line coverage of your front-end code, counted over **all** front-end source files (not only the files your tests happen to import).
+  - back-end **integration** tests (the real API through `WebApplicationFactory`, against a real relational database): at least **25%** of your back-end tests.
 - **Everything new since Deadline 2 is tested too**: new endpoints, the startup migration, health checks, the code that records your custom metrics.
 - The tests run in **CI** on every pull request (requirement 7), so "it passes on my machine" isn't the proof any more - the green check is.
 
@@ -20,7 +20,7 @@ Each kind catches different bugs. Unit tests are fast and precise about rules; i
 
 - Count **test methods**: each `[Fact]` and each `[Theory]` once (not each `InlineData` row), each `it`/`test` on the front-end.
 - A test counts as **integration** when it goes through the real application (`WebApplicationFactory`, a real database). A service test with the EF in-memory provider is a unit test.
-- Example: 120 back-end tests -> at least 30 unit and at least 30 integration tests. 80 unit + 40 integration is fine; 118 unit + 2 integration is not.
+- Example: 120 back-end tests -> at least 30 unit and at least 30 integration tests (80 unit + 40 integration is fine; 118 unit + 2 integration is not), and at least 30 front-end tests, so the front-end is 20% of the 150 tests in total.
 - Keep your test projects (or folders) split into `Unit/` and `Integration/` - then you and I can both see the mix at a glance.
 
 Going from 50% to 80% is mostly about **error paths and edge cases**: the 404, the 409, the validation failure, the empty list, the full session. Those are also the flows I may ask you to show live (requirement 2).
@@ -61,7 +61,7 @@ it('shows client-side errors and does not call the API when the form is empty', 
 });
 ```
 
-**Front-end coverage**: `npm test -- --coverage` (Jest) or `vitest run --coverage`. Set `collectCoverageFrom` (Jest) or `coverage.include` (Vitest) to all of `src/`, so files no test imports count as 0% instead of disappearing from the report.
+**Front-end coverage**: `npm test -- --coverage` (Jest) or `vitest run --coverage`, with the `cobertura` reporter. Set `collectCoverageFrom` (Jest) or `coverage.include` (Vitest) to all of `src/`, so files no test imports count as 0% instead of disappearing from the report. For the combined total, pass both Cobertura files to one ReportGenerator run, as StudySpot does in WALKTHROUGH-08 step 10: `dotnet reportgenerator "-reports:TestResults/coverage.cobertura.xml;CoolApp.Client/coverage/cobertura-coverage.xml" -targetdir:coverage-report ...`. Its summary line is the combined number.
 
 **Find what's missing with the report, then decide**
 
@@ -94,7 +94,8 @@ public class UnitTest1 { [Fact] public void Test1() => Assert.True(true); }
 
 ## Common mistakes
 
-- No front-end tests at all, or front-end coverage measured only over the few files the tests import.
+- No front-end tests at all, or one token test. The front-end needs at least 20% of all tests.
+- Front-end coverage measured only over the few files the tests import, so the combined total looks better than it is.
 - Excluding real code (services, hubs, controllers) from the coverage report. Exclude **generated** code only, and be ready to say what you excluded and why.
 - Integration tests that need something only one laptop has (a local database, a file). In CI they fail, so the team turns them off. Use SQLite or Testcontainers, so they run anywhere.
 - Coverage measured on one member's machine with a different set of tests than CI runs.
@@ -106,6 +107,7 @@ public class UnitTest1 { [Fact] public void Test1() => Assert.True(true); }
 - Which important code is still not covered? What would you test next?
 - Show one unit test and one integration test that **you** wrote since Deadline 2. How many of each do you have?
 - Show a front-end test. What does it check that a back-end test can't?
+- What's your combined back-end + front-end coverage, and how did you calculate it?
 - How do your integration tests get their own database? Do they run in CI?
 - This test passes. Change the code so it's wrong - does the test fail?
 

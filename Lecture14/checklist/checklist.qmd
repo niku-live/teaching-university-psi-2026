@@ -153,16 +153,16 @@ Requirements 1-4 are about the **product** and are shown at the presentation. Re
 
 **What we check**
 
-- **Back-end coverage**: the same as Deadline 2, with the bar raised from 50% to **80%** line coverage of **your** back-end code, with generated code (migrations, OpenAPI) excluded. Bring the report, or show it in CI.
+- **Coverage**: the bar goes from 50% to **80%** line coverage of **your** code, counted as **one total for back-end and front-end together**, with generated code (migrations, OpenAPI) excluded. Bring both reports (or show them in CI), and the combined number.
 - **A balanced mix: three kinds of tests, all required.**
 
   | Kind | What it is | Rule |
   |------|------------|------|
+  | **Front-end** tests | Components and user interactions (Jest/Vitest + Testing Library): render, click, type, check what the user sees | At least **20%** of **all** your tests |
   | Back-end **unit** tests | One class on its own, dependencies faked or mocked | At least **25%** of your back-end tests |
   | Back-end **integration** tests | The real API (`WebApplicationFactory`) against a real relational database (SQLite, Testcontainers) | At least **25%** of your back-end tests |
-  | **Front-end** tests | Components and user interactions (Jest/Vitest + Testing Library): render, click, type, check what the user sees | Present, testing real screens, with at least **50%** line coverage of your front-end code, counted over **all** front-end source files |
 
-  So neither "one integration test and 300 unit tests" nor "one unit test and everything through the API" passes. Counts are test methods (each `[Fact]`, each `[Theory]` counts once; each `it`/`test` on the front-end).
+  So "no front-end tests", "one front-end test next to 300 back-end tests", "one integration test and 300 unit tests" and "one unit test and everything through the API" all fail. Counts are test methods (each `[Fact]`, each `[Theory]` counts once; each `it`/`test` on the front-end).
 - **Every test tests a real feature.** Placeholder tests (`UnitTest1`, `Assert.True(true)`, "renders without crashing" only), tests without asserts, and tests that only touch DTO getters don't count towards the mix or the coverage, and a pattern of them costs points.
 - The tests pass, in CI (requirement 7). New code since Deadline 2 (new features, the metrics, the startup migration) is tested too.
 
