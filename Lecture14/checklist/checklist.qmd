@@ -70,7 +70,7 @@ Requirements 1-4 are about the **product** and are shown at the presentation. Re
 - A **4-6 minute** video that shows the application's main features and user flows, from the user's point of view.
 - Think of it as a **hackathon pitch**: it has to **sell the idea**. It should be interesting to watch, with a hook at the start and a few fun or memorable moments, not a dry screen recording.
 - Key architectural and code design decisions **can** also be shown (optional, keep it short).
-- It is uploaded to a public video hosting service (YouTube - unlisted is fine - or Vimeo), and the **link is in your repository's README**. A video file is not accepted.
+- It is uploaded to **YouTube** (public or unlisted, not private), and the **link is in your repository's README**. Only YouTube links are accepted: no other hosting services and no video files.
 
 **👥 Every team member** can explain anything shown in the video and answer questions about the features in it.
 

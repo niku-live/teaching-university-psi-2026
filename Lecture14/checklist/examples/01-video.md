@@ -6,7 +6,7 @@
 
 - A **4-6 minute** video of your application: its main features and user flows, shown the way a user would use them.
 - It **can** also show key architectural and code design decisions. Optional, and keep it short - a minute at most.
-- It's uploaded to a public video hosting service (YouTube - unlisted is fine - or Vimeo) and **linked in your README**. A video file is not accepted.
+- It's uploaded to **YouTube** (public or unlisted, not private) and **linked in your README**. Only YouTube links are accepted: no other hosting services and no video files.
 
 Think of it as a **hackathon pitch**, not a manual. Its job is to **sell the idea**: a viewer who has never heard of your app should want to try it by the end. That takes a hook in the first seconds, a story instead of a feature list, and a few fun or memorable moments - humour, a surprise, a satisfying "before and after".
 
@@ -40,7 +40,7 @@ The video is also what people will see of your project after the course: a futur
 - **No sound and no captions.** The viewer can't tell what's happening or why.
 - **Too short or too long.** A 90-second clip doesn't show enough; 12 minutes means nobody watches it to the end. The requirement says 4-6.
 - **Showing what doesn't exist.** Mock-ups or "coming soon" screens presented as features.
-- **A private link, or a file.** "Video unavailable" on presentation day, or a `.mp4` in the repository. It must be on a hosting service: open the link in a private browser window to check.
+- **A private link, or a file.** "Video unavailable" on presentation day, or a `.mp4` in the repository. It must be a YouTube link: open it in a private browser window to check.
 
 ## Common mistakes
 
