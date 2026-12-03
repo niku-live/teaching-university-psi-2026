@@ -17,7 +17,7 @@ There's no new StudySpot code this week: the whole lecture goes through the requ
   2. [The application is in a stable state](checklist/examples/02-stable-application.md)
   3. [The value proposition can be clearly articulated](checklist/examples/03-value-proposition.md)
   4. [The application is shown to solve the problem you defined](checklist/examples/04-solves-the-problem.md)
-  5. [Unit and integration test coverage is at least 80%](checklist/examples/05-tests-and-coverage.md)
+  5. [Unit and integration test coverage is at least 80%, with unit, integration and front-end tests](checklist/examples/05-tests-and-coverage.md)
   6. [Entity Framework migrations are used and run automatically](checklist/examples/06-migrations-run-automatically.md)
   7. [A CI pipeline gates every pull request: tests + at least one extra gate](checklist/examples/07-ci-pipeline.md)
   8. [Live metrics or monitoring of health and performance](checklist/examples/08-metrics-and-monitoring.md)

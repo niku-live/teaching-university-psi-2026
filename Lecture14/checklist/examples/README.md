@@ -10,7 +10,7 @@ Longer good/bad examples for each requirement of the [Deadline 3 checklist](../c
 | 2 | The application is in a stable state | [02-stable-application.md](02-stable-application.md) |
 | 3 | The value proposition can be clearly articulated | [03-value-proposition.md](03-value-proposition.md) |
 | 4 | The application is shown to solve the problem you defined | [04-solves-the-problem.md](04-solves-the-problem.md) |
-| 5 | Unit and integration test coverage is at least 80% | [05-tests-and-coverage.md](05-tests-and-coverage.md) |
+| 5 | Unit and integration test coverage is at least 80%, with unit, integration and front-end tests | [05-tests-and-coverage.md](05-tests-and-coverage.md) |
 | 6 | Entity Framework migrations are used and run automatically | [06-migrations-run-automatically.md](06-migrations-run-automatically.md) |
 | 7 | A CI pipeline gates every pull request: tests + at least one extra gate | [07-ci-pipeline.md](07-ci-pipeline.md) |
 | 8 | Live metrics or monitoring of health and performance | [08-metrics-and-monitoring.md](08-metrics-and-monitoring.md) |

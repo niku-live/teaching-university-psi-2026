@@ -1,4 +1,4 @@
-# 5. Unit and integration test coverage is at least 80%
+# 5. Unit and integration test coverage is at least 80%, with unit, integration and front-end tests
 
 [← Checklist](../checklist.qmd) · [Index](README.md)
 
@@ -6,10 +6,22 @@
 
 The same requirement as [Deadline 2](../../../Lecture09/checklist/examples/07-tests-and-coverage.md) - read that page first for what unit and integration tests are and how to measure coverage. What changes for Deadline 3:
 
-- The bar goes from **50% to 80%** line coverage of **your** code, with generated code (migrations, the model snapshot, OpenAPI, compiler-generated code) excluded.
-- **Both kinds still count.** Integration tests (the real API through `WebApplicationFactory`, against a real relational database) must be a real part of the suite, not one token test next to hundreds of unit tests.
+- The bar goes from **50% to 80%** line coverage of **your** back-end code, with generated code (migrations, the model snapshot, OpenAPI, compiler-generated code) excluded.
+- **Three kinds of tests are required, in a balanced mix:**
+  - back-end **unit** tests: at least **25%** of your back-end tests;
+  - back-end **integration** tests (the real API through `WebApplicationFactory`, against a real relational database): at least **25%** of your back-end tests;
+  - **front-end** tests of real screens and interactions, with at least **50%** line coverage of your front-end code, counted over **all** front-end source files (not only the files your tests happen to import).
 - **Everything new since Deadline 2 is tested too**: new endpoints, the startup migration, health checks, the code that records your custom metrics.
 - The tests run in **CI** on every pull request (requirement 7), so "it passes on my machine" isn't the proof any more - the green check is.
+
+### Why a mix, and how it's counted
+
+Each kind catches different bugs. Unit tests are fast and precise about rules; integration tests catch routing, validation, JSON, DI registrations and SQL; front-end tests catch what the user actually sees. A suite of 300 unit tests and one integration test never checks that the pieces fit together; a suite that tests everything through the API is slow and can't tell you *which* rule broke.
+
+- Count **test methods**: each `[Fact]` and each `[Theory]` once (not each `InlineData` row), each `it`/`test` on the front-end.
+- A test counts as **integration** when it goes through the real application (`WebApplicationFactory`, a real database). A service test with the EF in-memory provider is a unit test.
+- Example: 120 back-end tests -> at least 30 unit and at least 30 integration tests. 80 unit + 40 integration is fine; 118 unit + 2 integration is not.
+- Keep your test projects (or folders) split into `Unit/` and `Integration/` - then you and I can both see the mix at a glance.
 
 Going from 50% to 80% is mostly about **error paths and edge cases**: the 404, the 409, the validation failure, the empty list, the full session. Those are also the flows I may ask you to show live (requirement 2).
 
@@ -34,6 +46,23 @@ public async Task Join_WhenSessionIsFull_Returns409WithProblemDetails()
 
 **Test the deployment pieces** (StudySpot, Lecture 13): a health check test that starts the app without a reachable database and expects `/health/live` = 200 and `/health/ready` = 503; an options test that expects the app to refuse to start with an invalid setting.
 
+**A front-end test of a real interaction** (StudySpot, Lecture 8: `CoolApp.Client/tests/StudySessions.test.js`, Jest + React Testing Library, `fetch` mocked)
+
+```jsx
+it('shows client-side errors and does not call the API when the form is empty', async () => {
+  render(<StudySessions />);
+  await screen.findByText('Pull request etiquette');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Create session' }));
+
+  expect(screen.getByText('Topic is required.')).toBeTruthy();
+  // Only the initial GET of the list - no POST was sent.
+  expect(global.fetch).toHaveBeenCalledTimes(1);
+});
+```
+
+**Front-end coverage**: `npm test -- --coverage` (Jest) or `vitest run --coverage`. Set `collectCoverageFrom` (Jest) or `coverage.include` (Vitest) to all of `src/`, so files no test imports count as 0% instead of disappearing from the report.
+
 **Find what's missing with the report, then decide**
 
 ```bash
@@ -55,12 +84,17 @@ Open `coverage-report/index.html`, sort by coverage, and start with the **import
 [Theory, InlineData("/api/a"), InlineData("/api/b"), InlineData("/api/c")]
 public async Task Endpoints(string url) => await _client.GetAsync(url);
 
+// Placeholders: they don't count towards the mix, and a pattern of them costs points.
+public class UnitTest1 { [Fact] public void Test1() => Assert.True(true); }
+// test('renders without crashing', () => { render(<App />); });   // and nothing else on the front-end
+
 // Excluding the hard classes from coverage to reach 80%.
 [ExcludeFromCodeCoverage] public class GameHub : Hub { /* the most complex code in the app */ }
 ```
 
 ## Common mistakes
 
+- No front-end tests at all, or front-end coverage measured only over the few files the tests import.
 - Excluding real code (services, hubs, controllers) from the coverage report. Exclude **generated** code only, and be ready to say what you excluded and why.
 - Integration tests that need something only one laptop has (a local database, a file). In CI they fail, so the team turns them off. Use SQLite or Testcontainers, so they run anywhere.
 - Coverage measured on one member's machine with a different set of tests than CI runs.
@@ -70,7 +104,8 @@ public async Task Endpoints(string url) => await _client.GetAsync(url);
 
 - Show the report. What's excluded, and why?
 - Which important code is still not covered? What would you test next?
-- Show one unit test and one integration test that **you** wrote since Deadline 2.
+- Show one unit test and one integration test that **you** wrote since Deadline 2. How many of each do you have?
+- Show a front-end test. What does it check that a back-end test can't?
 - How do your integration tests get their own database? Do they run in CI?
 - This test passes. Change the code so it's wrong - does the test fail?
 
