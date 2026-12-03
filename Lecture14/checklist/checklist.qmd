@@ -68,17 +68,21 @@ Requirements 1-4 are about the **product** and are shown at the presentation. Re
 **What we check**
 
 - A **4-6 minute** video that shows the application's main features and user flows, from the user's point of view.
+- Think of it as a **hackathon pitch**: it has to **sell the idea**. It should be interesting to watch, with a hook at the start and a few fun or memorable moments, not a dry screen recording.
 - Key architectural and code design decisions **can** also be shown (optional, keep it short).
-- It is on a public video hosting service (YouTube, unlisted is fine) or given as a file, and the **link is in your repository's README**.
+- It is uploaded to a public video hosting service (YouTube - unlisted is fine - or Vimeo), and the **link is in your repository's README**. A video file is not accepted.
 
 **👥 Every team member** can explain anything shown in the video and answer questions about the features in it.
 
 **Good vs bad**
 
 ```text
-✅ GOOD: 0:00 the problem in one sentence -> 0:20 a new user signs up and does the main task
-         -> 2:30 the second key feature -> 4:00 a short look at the architecture -> 4:45 who it's for, what's next.
-❌ BAD:  9 minutes of scrolling through Program.cs with no sound, or a 90-second clip of the login page.
+✅ GOOD: a hackathon-style pitch. 0:00 a hook: a short, funny scene of the problem ("it's 23:00, the exam is
+         tomorrow, and the group chat has 214 unread messages") -> 0:30 the app solves it, live -> the main flow told
+         as one user's story, with a surprising moment or two -> 4:00 a quick look under the hood -> 4:40 a memorable
+         last line: who it's for and why they'll love it.
+❌ BAD:  a silent screen recording that clicks through every page in menu order, 9 minutes of scrolling through
+         Program.cs, or a 90-second clip of the login page.
 ```
 
 📖 [Read more](examples/01-video.md)
@@ -346,7 +350,7 @@ These are the problems I most often see in final presentations. Each one is judg
 - **`main` doesn't build or start** at presentation time, or the demo needs a branch that isn't merged (around -0.5).
 - **Showing features that don't work**, or the app crashing on ordinary input during the demo (around -0.3 to -0.4).
 - **A member who can't explain their own contributions** (around -0.3 per member).
-- **Direct pushes to `main`**, or PRs merged without any meaningful review as a pattern (around -0.2).
+- **Direct pushes to `main`**, or PRs merged without any meaningful review as a pattern (around -0.2). Only work **since Deadline 2** (from 2026-11-26) counts here; history before Deadline 2 was evaluated then.
 
 **SOLID violations** - this year SOLID is checked strictly. We applied it to StudySpot in [Lecture 6](../../Lecture06/README.md), and the weekly reports have flagged it for every team since. Each problem below is judged by how widespread it is: one small slip is a comment, a pattern across the code costs points. See [examples/solid.md](examples/solid.md) for good and bad examples.
 

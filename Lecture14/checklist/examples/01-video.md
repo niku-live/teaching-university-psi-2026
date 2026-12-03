@@ -6,20 +6,22 @@
 
 - A **4-6 minute** video of your application: its main features and user flows, shown the way a user would use them.
 - It **can** also show key architectural and code design decisions. Optional, and keep it short - a minute at most.
-- It's uploaded to a public video service (YouTube, unlisted is fine, or Vimeo) or given as a file, and **linked in your README**.
+- It's uploaded to a public video hosting service (YouTube - unlisted is fine - or Vimeo) and **linked in your README**. A video file is not accepted.
 
-The video is what people will see of your project after the course: a future employer looking at your GitHub, a friend you send the link to. Make it the version you'd want them to see.
+Think of it as a **hackathon pitch**, not a manual. Its job is to **sell the idea**: a viewer who has never heard of your app should want to try it by the end. That takes a hook in the first seconds, a story instead of a feature list, and a few fun or memorable moments - humour, a surprise, a satisfying "before and after".
 
-## ✅ Good: a structure that fits in 5 minutes
+The video is also what people will see of your project after the course: a future employer looking at your GitHub, a friend you send the link to. Make it the version you'd want them to see.
+
+## ✅ Good: a pitch that fits in 5 minutes
 
 | Time | Part | Example |
 |------|------|---------|
-| 0:00-0:20 | The problem | "Before an exam, first-year students look for study partners in five different group chats." |
-| 0:20-0:40 | The solution in one sentence | "StudySpot shows the open study sessions for your course, and you join one in a minute." |
-| 0:40-3:30 | The main user flow | Sign up -> pick a course -> find a session -> join it -> the organizer sees you on the list. |
+| 0:00-0:20 | The hook: the problem, shown | A short acted scene: 23:00, an exam tomorrow, a group chat with 214 unread messages, nobody to study with. |
+| 0:20-0:40 | The solution in one sentence | "With StudySpot, you'd have found a study group in a minute." Cut to the app. |
+| 0:40-3:30 | The main user flow, as a story | Ona signs up -> picks her course -> finds a session -> joins it -> Lukas, the organizer, sees her on the list. Show both screens side by side for the "wow" moment. |
 | 3:30-4:15 | A second feature, or the error handling | Creating a session, a full session, what happens offline. |
 | 4:15-4:45 | How it's built (optional) | One architecture diagram: React, ASP.NET API, PostgreSQL, CI, metrics. |
-| 4:45-5:00 | Who it's for, what's next | "Built by team X for VU first-years. Next: notifications." |
+| 4:45-5:00 | A memorable ending | Back to the opening scene: this time the group chat says "see you at 18:00, room 401". Who it's for, the team, and what's next. |
 
 **Recording tips**
 
@@ -27,16 +29,18 @@ The video is what people will see of your project after the course: a future emp
 - Use a full-screen browser at a readable zoom (125-150%), with bookmarks bar and notifications hidden.
 - Use realistic data. `asdf` and `test test` look unfinished.
 - Sound matters more than picture: a quiet room and a headset microphone. Subtitles are a bonus.
-- Free tools: OBS Studio for recording, DaVinci Resolve or Clipchamp for cutting. A plain recording with a voice-over is enough - no special effects needed.
+- Free tools: OBS Studio for recording, DaVinci Resolve or Clipchamp for cutting. You don't need special effects - a good story, a bit of humour and clean cuts sell more than animations.
+- Watch a few hackathon demo videos (on Devpost, or search YouTube for "hackathon winner demo") to see how short pitches keep people watching.
 - Several members can narrate the parts they built.
 
 ## ❌ Bad
 
+- **A dry tour.** A silent screen recording that clicks through every page in menu order. Nobody watches it to the end, and it doesn't sell anything.
 - **A code tour.** Nine minutes of scrolling through `Program.cs`. The video is about what the app does.
 - **No sound and no captions.** The viewer can't tell what's happening or why.
 - **Too short or too long.** A 90-second clip doesn't show enough; 12 minutes means nobody watches it to the end. The requirement says 4-6.
 - **Showing what doesn't exist.** Mock-ups or "coming soon" screens presented as features.
-- **A private link.** "Video unavailable" on presentation day. Open the link in a private browser window to check.
+- **A private link, or a file.** "Video unavailable" on presentation day, or a `.mp4` in the repository. It must be on a hosting service: open the link in a private browser window to check.
 
 ## Common mistakes
 
