@@ -8,7 +8,7 @@ The same requirement as [Deadline 2](../../../Lecture09/checklist/examples/07-te
 
 - The bar goes from **50% to 80%** line coverage of **your** code, counted as **one total for the back-end and the front-end together** (covered lines of both / all lines of both), with generated code (migrations, the model snapshot, OpenAPI, compiler-generated code) excluded. A big untested front-end pulls the total down, just as an untested service does.
 - **Three kinds of tests are required, in a balanced mix:**
-  - **front-end** tests of real screens and interactions: at least **20%** of **all** your tests;
+  - **front-end** tests of real screens and interactions: at least **15%** of **all** your tests (or the back-end exception below);
   - back-end **unit** tests: at least **25%** of your back-end tests;
   - back-end **integration** tests (the real API through `WebApplicationFactory`, against a real relational database): at least **25%** of your back-end tests.
 - **Everything new since Deadline 2 is tested too**: new endpoints, the startup migration, health checks, the code that records your custom metrics.
@@ -20,7 +20,17 @@ Each kind catches different bugs. Unit tests are fast and precise about rules; i
 
 - Count **test methods**: each `[Fact]` and each `[Theory]` once (not each `InlineData` row), each `it`/`test` on the front-end.
 - A test counts as **integration** when it goes through the real application (`WebApplicationFactory`, a real database). A service test with the EF in-memory provider is a unit test.
-- Example: 120 back-end tests -> at least 30 unit and at least 30 integration tests (80 unit + 40 integration is fine; 118 unit + 2 integration is not), and at least 30 front-end tests, so the front-end is 20% of the 150 tests in total.
+- Example: 120 back-end tests -> at least 30 unit and at least 30 integration tests (80 unit + 40 integration is fine; 118 unit + 2 integration is not), and at least 22 front-end tests, so the front-end is at least 15% of all tests (22 of 142).
+### The back-end exception: no front-end tests, 95% back-end
+
+If your team thinks it is too late to start front-end tests, you can skip them: the front-end share doesn't apply when your **back-end** tests reach at least **95% line coverage and 95% branch coverage** (both). In that case:
+
+- the coverage requirement is checked on the back-end alone, at 95% line **and** branch, instead of the combined 80%;
+- the 25/25 unit/integration split still applies, and placeholder tests still don't count;
+- bring the back-end report with both numbers. ReportGenerator shows line and branch coverage side by side.
+
+Branch coverage counts each side of every `if`, `switch`, `??` and `?:`. 95% branch coverage means the error paths and edge cases are tested, not only the happy path - which is why it's an alternative to front-end tests and not an easier route.
+
 - Keep your test projects (or folders) split into `Unit/` and `Integration/` - then you and I can both see the mix at a glance.
 
 Going from 50% to 80% is mostly about **error paths and edge cases**: the 404, the 409, the validation failure, the empty list, the full session. Those are also the flows I may ask you to show live (requirement 2).
@@ -94,7 +104,7 @@ public class UnitTest1 { [Fact] public void Test1() => Assert.True(true); }
 
 ## Common mistakes
 
-- No front-end tests at all, or one token test. The front-end needs at least 20% of all tests.
+- No front-end tests at all, or one token test. The front-end needs at least 15% of all tests, unless you use the back-end exception.
 - Front-end coverage measured only over the few files the tests import, so the combined total looks better than it is.
 - Excluding real code (services, hubs, controllers) from the coverage report. Exclude **generated** code only, and be ready to say what you excluded and why.
 - Integration tests that need something only one laptop has (a local database, a file). In CI they fail, so the team turns them off. Use SQLite or Testcontainers, so they run anywhere.

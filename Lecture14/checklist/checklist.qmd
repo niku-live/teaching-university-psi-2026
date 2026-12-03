@@ -11,7 +11,7 @@ format:
 
 - Maximum points if completed by the deadline: **2.0**
 - Late submission: **20%** reduction of the maximum mark for each week late.
-- Minimum expectation: **at least 75%** of the requirements implemented - quality of implementation matters, not just presence.
+- **Every requirement is mandatory.** The "at least 75% of the requirements" rule from Deadlines 1 and 2 doesn't apply to the final deadline: a missing requirement costs points. Quality of implementation still matters, not just presence.
 - Bonus: up to **0.5** extra points (see [Bonus](#bonus)). Lab assignments plus additional points can't exceed **5.5** in total.
 - Covers material from lectures 11-14 (threading and async, deployment, monitoring, design patterns).
 - **Deadlines 1 and 2 don't disappear.** The app still has to work end to end, everything you showed before (your own types, LINQ, the database, generics, the custom exception, DI, ...) must still be there, and anything you promised to fix at Deadline 2 will be checked now.
@@ -158,11 +158,12 @@ Requirements 1-4 are about the **product** and are shown at the presentation. Re
 
   | Kind | What it is | Rule |
   |------|------------|------|
-  | **Front-end** tests | Components and user interactions (Jest/Vitest + Testing Library): render, click, type, check what the user sees | At least **20%** of **all** your tests |
+  | **Front-end** tests | Components and user interactions (Jest/Vitest + Testing Library): render, click, type, check what the user sees | At least **15%** of **all** your tests (see the exception below) |
   | Back-end **unit** tests | One class on its own, dependencies faked or mocked | At least **25%** of your back-end tests |
   | Back-end **integration** tests | The real API (`WebApplicationFactory`) against a real relational database (SQLite, Testcontainers) | At least **25%** of your back-end tests |
 
   So "no front-end tests", "one front-end test next to 300 back-end tests", "one integration test and 300 unit tests" and "one unit test and everything through the API" all fail. Counts are test methods (each `[Fact]`, each `[Theory]` counts once; each `it`/`test` on the front-end).
+- **Exception for teams that think it is too late to start front-end tests:** a team may skip the front-end tests (the 15% share) if its **back-end** tests reach at least **95% line coverage and 95% branch coverage**. The coverage check then uses the back-end figures alone, at that 95% level instead of the combined 80%. The 25/25 unit/integration split still applies. Bring the back-end report showing both numbers.
 - **Every test tests a real feature.** Placeholder tests (`UnitTest1`, `Assert.True(true)`, "renders without crashing" only), tests without asserts, and tests that only touch DTO getters don't count towards the mix or the coverage, and a pattern of them costs points.
 - The tests pass, in CI (requirement 7). New code since Deadline 2 (new features, the metrics, the startup migration) is tested too.
 
