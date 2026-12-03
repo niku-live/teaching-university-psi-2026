@@ -24,6 +24,7 @@ This is the final presentation of the course, so it is a **product pitch**, not 
 - You prepared an actual presentation: **slides + a working app demo + a speech**. Slides are **mandatory** this time, because this is the final pitch. They can show something about the code, but that's optional - the [video](examples/01-video.md) and the questions after the pitch cover the code.
 - The app is shown **live, from `main`**, with no switching to other branches or unfinished pull requests.
 - **Every team member talks**: during the pitch, or when presenting what they built after it.
+- **Timing:** the pitch takes about **10 minutes**; with questions, a team's whole slot is at most **30-35 minutes**. Most of that time is questions.
 - After the pitch, expect questions. I may pick a requirement and a random team member and ask them to find it in the code, explain it, and make a small change on-site. I may also ask you to show a user flow that wasn't in your demo.
 
 ### 🎯 What every team member must be able to do
@@ -322,6 +323,15 @@ These are the problems I most often see in final presentations. Each one is judg
 - **A member who can't explain their own contributions** (around -0.3 per member).
 - **Direct pushes to `main`**, or PRs merged without any meaningful review as a pattern (around -0.2).
 
+**SOLID violations** - this year SOLID is checked strictly. We applied it to StudySpot in [Lecture 6](../../Lecture06/README.md), and the weekly reports have flagged it for every team since. Each problem below is judged by how widespread it is: one small slip is a comment, a pattern across the code costs points. See [examples/solid.md](examples/solid.md) for good and bad examples.
+
+- **S - God classes**: a service, controller, hub or component that does everything (hundreds of lines, many unrelated reasons to change), or controllers that hold business rules and query the `DbContext` directly (around -0.2 to -0.3).
+- **O - Changing old code for every new case**: a growing `switch`/`if` chain on a type or a "kind" string that every new feature has to edit, where an interface or a strategy would make it an addition (around -0.1 to -0.2).
+- **L - Implementations that break the contract**: `throw new NotImplementedException()` or `NotSupportedException` in an interface implementation, or a subclass that silently behaves differently from what callers expect (around -0.1 to -0.2).
+- **I - Fat interfaces**: one `IRepository`/`IService` with dozens of methods, where most callers use two (around -0.1).
+- **D - Concrete dependencies**: classes that depend on concrete classes instead of abstractions, or create their own dependencies with `new`, so they can't be tested or replaced (around -0.2). This is also the Deadline 2 Dependency Injection requirement.
+- **👥 A member who can't explain** which principle a piece of their code follows or breaks, and why (around -0.1 per member).
+
 **Moderate**
 
 - Hardcoded environment details (`http://localhost:5000` in the front-end, file paths) (around -0.2).
@@ -330,7 +340,7 @@ These are the problems I most often see in final presentations. Each one is judg
 - No README with how to run the app and the tests (around -0.1).
 - Commit messages like "fix", "asdf", "final final" as a habit, not an exception (around -0.1).
 
-**How to avoid them:** rehearse the presentation from a fresh clone of `main`, keep configuration in environment variables or user secrets, make every PR go through CI and a real review, and make sure every member can explain the whole system - not just their own part.
+**How to avoid them:** rehearse the presentation from a fresh clone of `main`, keep configuration in environment variables or user secrets, make every PR go through CI and a real review, split the big classes your weekly report lists before adding more to them, and make sure every member can explain the whole system - not just their own part.
 
 ## 🗓️ Three weeks left: a suggested plan
 

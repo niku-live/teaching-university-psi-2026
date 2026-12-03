@@ -16,6 +16,7 @@ Longer good/bad examples for each requirement of the [Deadline 3 checklist](../c
 | 8 | Live metrics or monitoring of health and performance | [08-metrics-and-monitoring.md](08-metrics-and-monitoring.md) |
 | 9 | Pull requests and reviews | [09-pull-requests-and-reviews.md](09-pull-requests-and-reviews.md) |
 | 10 | Uniform coding style | [10-coding-style.md](10-coding-style.md) |
+| SOLID | SOLID principles (no separate requirement, but violations cost points) | [solid.md](solid.md) |
 | Bonus 1 | Hosted and reachable through a public domain name | [bonus-1-hosting.md](bonus-1-hosting.md) |
 | Bonus 2 | An observability tool with meaningful dashboards and alerts | [bonus-2-observability.md](bonus-2-observability.md) |
 

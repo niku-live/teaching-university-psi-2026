@@ -6,10 +6,12 @@ The Deadline 1 and Deadline 2 presentations were reviews: you showed requirement
 
 ## ⏱️ Format
 
+The whole slot is at most **30-35 minutes** per team, and most of it is questions.
+
 | Part | About | What happens |
 |------|-------|--------------|
-| **Pitch** | 10 minutes | Slides + live demo from `main`. Every member talks. |
-| **Questions** | 5-10 minutes | Questions about the product, the requirements and the code. A random member may be asked to find something in the code, explain it, or make a small change. |
+| **Pitch** | about 10 minutes | Slides + live demo from `main`. Every member talks. |
+| **Questions** | the rest of the slot | Questions about the product, the requirements and the code. A random member may be asked to find something in the code, explain it, or make a small change. |
 
 Rehearse with a timer. A pitch that runs over gets cut, and the part that gets cut is usually the ending - your value proposition.
 
@@ -59,6 +61,7 @@ About the requirements (any member):
 - What happens to the database when the app starts on an empty database?
 - Where is this metric recorded in the code? What's the difference between live and ready?
 - Open one of your PRs. What did the review change?
+- Which SOLID principle does this class follow or break? Why is this service so big? What would you split?
 
 About Deadlines 1 and 2:
 
