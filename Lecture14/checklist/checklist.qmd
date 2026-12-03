@@ -153,7 +153,7 @@ Requirements 1-4 are about the **product** and are shown at the presentation. Re
 
 **What we check**
 
-- **Coverage**: the bar goes from 50% to **80%** line coverage of **your** code, counted as **one total for back-end and front-end together**, with generated code (migrations, OpenAPI) excluded. Bring both reports (or show them in CI), and the combined number.
+- **Coverage**: the bar goes from 50% to **80%** of **your** code, counted as **one total for back-end and front-end together**, with generated code (migrations, OpenAPI) excluded. Both **line** and **branch** coverage are measured, and the **lower of the two** is the number checked against 80%. Bring both reports (or show them in CI), with the combined line and branch numbers.
 - **A balanced mix: three kinds of tests, all required.**
 
   | Kind | What it is | Rule |
@@ -163,7 +163,7 @@ Requirements 1-4 are about the **product** and are shown at the presentation. Re
   | Back-end **integration** tests | The real API (`WebApplicationFactory`) against a real relational database (SQLite, Testcontainers) | At least **25%** of your back-end tests |
 
   So "no front-end tests", "one front-end test next to 300 back-end tests", "one integration test and 300 unit tests" and "one unit test and everything through the API" all fail. Counts are test methods (each `[Fact]`, each `[Theory]` counts once; each `it`/`test` on the front-end).
-- **Exception for teams that think it is too late to start front-end tests:** a team may skip the front-end tests (the 15% share) if its **back-end** tests reach at least **95% line coverage and 95% branch coverage**. The coverage check then uses the back-end figures alone, at that 95% level instead of the combined 80%. The 25/25 unit/integration split still applies. Bring the back-end report showing both numbers.
+- **Exception for teams that think it is too late to start front-end tests:** a team may skip the front-end tests (the 15% share) if its **back-end** tests reach at least **95% line coverage and 95% branch coverage** (the lower of the two must be at least 95%). The coverage check then uses the back-end figures alone, at that 95% level instead of the combined 80%. The 25/25 unit/integration split still applies. Bring the back-end report showing both numbers.
 - **Every test tests a real feature.** Placeholder tests (`UnitTest1`, `Assert.True(true)`, "renders without crashing" only), tests without asserts, and tests that only touch DTO getters don't count towards the mix or the coverage, and a pattern of them costs points.
 - The tests pass, in CI (requirement 7). New code since Deadline 2 (new features, the metrics, the startup migration) is tested too.
 

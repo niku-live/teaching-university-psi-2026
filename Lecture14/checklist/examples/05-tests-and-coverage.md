@@ -6,7 +6,7 @@
 
 The same requirement as [Deadline 2](../../../Lecture09/checklist/examples/07-tests-and-coverage.md) - read that page first for what unit and integration tests are and how to measure coverage. What changes for Deadline 3:
 
-- The bar goes from **50% to 80%** line coverage of **your** code, counted as **one total for the back-end and the front-end together** (covered lines of both / all lines of both), with generated code (migrations, the model snapshot, OpenAPI, compiler-generated code) excluded. A big untested front-end pulls the total down, just as an untested service does.
+- The bar goes from **50% to 80%** coverage of **your** code, counted as **one total for the back-end and the front-end together** (covered lines of both / all lines of both, and the same for branches), with generated code (migrations, the model snapshot, OpenAPI, compiler-generated code) excluded. A big untested front-end pulls the total down, just as an untested service does.
 - **Three kinds of tests are required, in a balanced mix:**
   - **front-end** tests of real screens and interactions: at least **15%** of **all** your tests (or the back-end exception below);
   - back-end **unit** tests: at least **25%** of your back-end tests;
@@ -23,7 +23,7 @@ Each kind catches different bugs. Unit tests are fast and precise about rules; i
 - Example: 120 back-end tests -> at least 30 unit and at least 30 integration tests (80 unit + 40 integration is fine; 118 unit + 2 integration is not), and at least 22 front-end tests, so the front-end is at least 15% of all tests (22 of 142).
 ### The back-end exception: no front-end tests, 95% back-end
 
-If your team thinks it is too late to start front-end tests, you can skip them: the front-end share doesn't apply when your **back-end** tests reach at least **95% line coverage and 95% branch coverage** (both). In that case:
+If your team thinks it is too late to start front-end tests, you can skip them: the front-end share doesn't apply when your **back-end** tests reach at least **95% line coverage and 95% branch coverage** (both: the lower of the two must be at least 95%). In that case:
 
 - the coverage requirement is checked on the back-end alone, at 95% line **and** branch, instead of the combined 80%;
 - the 25/25 unit/integration split still applies, and placeholder tests still don't count;
@@ -32,6 +32,15 @@ If your team thinks it is too late to start front-end tests, you can skip them: 
 Branch coverage counts each side of every `if`, `switch`, `??` and `?:`. 95% branch coverage means the error paths and edge cases are tested, not only the happy path - which is why it's an alternative to front-end tests and not an easier route.
 
 - Keep your test projects (or folders) split into `Unit/` and `Integration/` - then you and I can both see the mix at a glance.
+
+### Line and branch coverage: the lower one counts
+
+- **Line coverage**: the share of lines that ran during the tests.
+- **Branch coverage**: the share of decision outcomes that ran - both sides of every `if`, every `case` of a `switch`, both sides of `??` and `?:`.
+
+Both are measured, and the **lower** of the two is checked against 80%. Branch coverage is usually the lower one: one happy-path test runs every line of `if (session.IsFull) return Conflict(); ...` except one, but only half of its branches. A team with 84% lines and 67% branches has 67%, and doesn't meet the requirement.
+
+ReportGenerator shows **Line coverage** and **Branch coverage** next to each other on the summary page, for the combined report too. Make sure the front-end report includes branches (Jest and Vitest's `cobertura` reporters do).
 
 Going from 50% to 80% is mostly about **error paths and edge cases**: the 404, the 409, the validation failure, the empty list, the full session. Those are also the flows I may ask you to show live (requirement 2).
 
@@ -117,7 +126,7 @@ public class UnitTest1 { [Fact] public void Test1() => Assert.True(true); }
 - Which important code is still not covered? What would you test next?
 - Show one unit test and one integration test that **you** wrote since Deadline 2. How many of each do you have?
 - Show a front-end test. What does it check that a back-end test can't?
-- What's your combined back-end + front-end coverage, and how did you calculate it?
+- What's your combined back-end + front-end coverage, line and branch? Which one is lower, and where are the untested branches?
 - How do your integration tests get their own database? Do they run in CI?
 - This test passes. Change the code so it's wrong - does the test fail?
 
