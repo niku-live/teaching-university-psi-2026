@@ -371,14 +371,6 @@ These are the problems I most often see in final presentations. Each one is judg
 
 **How to avoid them:** rehearse the presentation from a fresh clone of `main`, keep configuration in environment variables or user secrets, make every PR go through CI and a real review, split the big classes your weekly report lists before adding more to them, and make sure every member can explain the whole system - not just their own part.
 
-## 🗓️ Three weeks left: a suggested plan
-
-| Week | Focus |
-|------|-------|
-| **Dec 9 - Dec 15** | Engineering requirements: CI with an extra gate and branch protection, migrations at startup, health checks and metrics, the tests you need for 80%. Split them into small PRs, one per member - that's also how everyone gets to 3 PRs and 3 reviews. |
-| **Dec 16 - Dec 20** | Product: finish or remove unfinished features, fix rough edges, write the value proposition, plan the demo flow, start the slides. Freeze big features. |
-| **Dec 21 - Dec 23** | Record the video (from the final `main`), link it in the README, rehearse the whole presentation at least once with a timer, from a fresh clone. |
-
 > 🤖 AI tools are allowed, but you **own** your code: every member must be able to explain and defend any code they submit, including AI-generated code.
 
 > ❓ Questions about the checklist go to the course channel in **Microsoft Teams**.

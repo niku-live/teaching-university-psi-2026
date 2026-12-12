@@ -10,7 +10,7 @@ This lecture prepares you for **Lab Assignment #3 (Deadline 3)**: **2026-12-23 2
 
 There's no new StudySpot code this week: the whole lecture goes through the requirements one by one, and what the final presentation should look like.
 
-- [**Checklist**](checklist/checklist.qmd) - every requirement, what is checked, what every team member must be able to explain, a short good/bad example for each, the bonus, the most common problems that cost points, and a suggested plan for the last three weeks. Render or preview it with `quarto preview checklist/checklist.qmd` (see the main [README](../README.md) for Quarto setup).
+- [**Checklist**](checklist/checklist.qmd) - every requirement, what is checked, what every team member must be able to explain, a short good/bad example for each, the bonus, and the most common problems that cost points. Render or preview it with `quarto preview checklist/checklist.qmd` (see the main [README](../README.md) for Quarto setup).
 - [**Final presentation guide**](checklist/presentation-guide.md) - the pitch format, a structure with timings, the live demo, questions you can expect, and a checklist for the day.
 - [**Detailed examples**](checklist/examples/README.md) - one page per requirement with more good/bad examples, common mistakes, and questions you may be asked:
   1. [A short video (4 to 6 minutes) shows how the application works](checklist/examples/01-video.md)
@@ -33,4 +33,4 @@ Questions about Deadline 3 go to the course channel in **Microsoft Teams**, the 
 
 ## Homework
 
-_TBD - to be filled in after the lecture._
+No homework this week. Use the time to finish your project for Deadline 3 (2026-12-23), going through the [checklist](checklist/checklist.qmd) and the [final presentation guide](checklist/presentation-guide.md).

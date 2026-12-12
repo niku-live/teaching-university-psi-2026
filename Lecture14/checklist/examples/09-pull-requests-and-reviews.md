@@ -15,7 +15,7 @@ The full explanation, with good and bad PR descriptions and review comments, is 
 
 ## What's new for Deadline 3
 
-- **Plan it now.** With three weeks left, 3 PRs + 3 reviews per member means a team of five needs about 15 merged PRs. Split the remaining work into small PRs, one per member: the CI workflow, the migration at startup, health checks, metrics, tests for each low-coverage area, UI polish, the README and video link.
+- **Plan it now.** 3 PRs + 3 reviews per member means a team of five needs about 15 merged PRs. Split the remaining work into small PRs, one per member: the CI workflow, the migration at startup, health checks, metrics, tests for each low-coverage area, UI polish, the README and video link.
 - **CI is part of the review.** A reviewer doesn't approve a red PR. With the checks required (requirement 7), GitHub won't merge it anyway.
 - **Turn on "Require a pull request before merging"** in the same ruleset as the required checks: then direct pushes to `main` aren't possible at all.
 - **Review the new kinds of code**: a workflow file, a `Dockerfile`, metric names and tags, health checks.
