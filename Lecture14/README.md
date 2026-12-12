@@ -2,7 +2,13 @@
 
 ## What was discussed
 
-_TBD - to be filled in after the lecture._
+We went through the whole [Deadline 3 checklist](checklist/checklist.qmd):
+
+- All 10 requirements, what is checked for each, and what every team member must be able to explain. This time every requirement is mandatory.
+- The test rules: at least 80% coverage for back-end and front-end together (the lower of line and branch coverage counts), and the test mix (unit and integration tests each at least 25% of back-end tests, front-end tests at least 15% of all tests).
+- The video (4-6 minutes, YouTube link only) and the final presentation: a pitch of about 10 minutes with slides, then questions.
+- SOLID and the other common problems that cost points.
+- The bonus: hosting, observability and the extras (up to 0.5, only if every requirement is met).
 
 ## Deadline 3 Review Checklist and Final Presentation
 
