@@ -88,4 +88,4 @@ This repository contains code examples that will be used during lectures to demo
 - [Lecture 12](Lecture12/README.md) - Deadline 2 (Lab Assignment #2) presentations
 - [Lecture 13](Lecture13/README.md) - Self-study (no live lecture): ready to deploy - typed options that fail fast, live and ready health checks, CI with GitHub Actions, and a container image for StudySpot
 - [Lecture 14](Lecture14/README.md) - Deadline 3 (Lab Assignment #3) review checklist, the final presentation guide and detailed examples
-- [Lecture 15](Lecture15/README.md) - Live metrics with OpenTelemetry, StudySpot's own metrics recorded by a decorator, and the layers kept by architecture tests (next is the final presentation on 2026-12-23, the last lecture of the course)
+- [Lecture 15](Lecture15/README.md) - Deadline 3 readiness: what's still missing one week before the deadline, and questions (next is the final presentation on 2026-12-23, the last lecture of the course)
