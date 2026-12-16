@@ -2,7 +2,7 @@
 
 ## What was discussed
 
-There was no demo and no fixed agenda this week. No team gave its Deadline 3 presentation early, so the lecture became an open discussion: we talked through whatever the students who came asked about, mostly their own projects and what is still missing before Deadline 3. The readiness list below is the written version of the most common gaps.
+There was no demo and no fixed agenda this week. No team gave its Deadline 3 presentation early, so the lecture became an open discussion: we talked freely about whatever each student who came asked. The readiness list below sums up what was still missing across the teams.
 
 ## Deadline 3 Readiness: One Week Left
 
