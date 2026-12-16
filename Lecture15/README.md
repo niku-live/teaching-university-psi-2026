@@ -31,4 +31,4 @@ Questions go to the course channel in **Microsoft Teams**, the main communicatio
 
 ## Homework
 
-TBD
+No homework this week. Use the time to finish your project for Deadline 3 (2026-12-23 20:00), going through the [Lecture 14 checklist](../Lecture14/checklist/checklist.qmd), the [final presentation guide](../Lecture14/checklist/presentation-guide.md) and your team's weekly report.
