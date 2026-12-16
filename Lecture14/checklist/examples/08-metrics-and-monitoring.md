@@ -124,6 +124,5 @@ _counter.Add(1, new("user", userEmail));
 ## Further reading
 
 - [Theory lecture 13: Monitoring](https://github.com/smagurauskas/software-engineering/blob/main/13-monitoring.qmd) - logging, metrics, and a full Grafana + Prometheus + Loki example (that's [Bonus 2](bonus-2-observability.md)).
-- [StudySpot WALKTHROUGH-15](https://github.com/niku-live/teaching-university-psi-2026-playground/blob/lectures/15-draft/WALKTHROUGH-15.md) ([Lecture 15](../../../Lecture15/README.md)) - OpenTelemetry request metrics at `/metrics`, and a custom counter and histogram recorded by a decorator, with tests.
 - [StudySpot WALKTHROUGH-13, part 2](https://github.com/niku-live/teaching-university-psi-2026-playground/blob/main/WALKTHROUGH-13.md) - live and ready health checks, with tests.
 - [ASP.NET Core metrics](https://learn.microsoft.com/en-us/aspnet/core/log-mon/metrics/metrics) and [Creating metrics](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/metrics-instrumentation) (Microsoft Learn)
