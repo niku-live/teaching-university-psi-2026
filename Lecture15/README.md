@@ -2,11 +2,11 @@
 
 ## What was discussed
 
-_TBD - to be filled in after the lecture_
+There was no demo and no fixed agenda this week. No team gave its Deadline 3 presentation early, so the lecture became an open discussion: we talked through whatever the students who came asked about, mostly their own projects and what is still missing before Deadline 3. The readiness list below is the written version of the most common gaps.
 
 ## Deadline 3 Readiness: One Week Left
 
-There's no new StudySpot code this week. Deadline 3 (Lab Assignment #3) is **2026-12-23 20:00 (Vilnius time)**, and that day is the **last lecture of the course**: every team gives its final presentation. This lecture is a short recap of what's still missing across the teams, then questions.
+There's no new StudySpot code this week. Deadline 3 (Lab Assignment #3) is **2026-12-23 20:00 (Vilnius time)**, and that day is the **last lecture of the course**: every team gives its final presentation. Below is what was still missing across the teams a week before the deadline.
 
 Everything you need is in Lecture 14:
 
